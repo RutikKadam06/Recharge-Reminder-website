@@ -50,6 +50,7 @@ const Dashboard = () => {
       {expiringSoon.length > 0 && (
         <div className="dashboard-section">
           <h3>⚠️ Expiring Soon</h3>
+          <div className="table-wrapper">
           <table className="table">
             <thead>
               <tr>
@@ -68,6 +69,7 @@ const Dashboard = () => {
               ))}
             </tbody>
           </table>
+          </div>
         </div>
       )}
 
@@ -75,6 +77,7 @@ const Dashboard = () => {
       {expired.length > 0 && (
         <div className="dashboard-section">
           <h3>❌ Expired Customers</h3>
+          <div className="table-wrapper">
           <table className="table">
             <thead>
               <tr>
@@ -93,6 +96,7 @@ const Dashboard = () => {
               ))}
             </tbody>
           </table>
+          </div>
         </div>
       )}
 

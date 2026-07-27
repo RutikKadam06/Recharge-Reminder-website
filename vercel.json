@@ -1,5 +1,7 @@
 {
   "version": 2,
+  "installCommand": "npm install && chmod +x node_modules/.bin/react-scripts",
+  "buildCommand": "react-scripts build",
   "outputDirectory": "build",
   "routes": [
     {

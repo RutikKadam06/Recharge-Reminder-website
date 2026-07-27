@@ -98,61 +98,73 @@ const CustomerList = () => {
       {customers.length === 0 ? (
         <p className="no-data">No customers found.</p>
       ) : (
-        <div className="table-wrapper">
-          <table className="table">
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Name</th>
-                <th>Mobile</th>
-                <th>Recharge Date</th>
-                <th>Validity</th>
-                <th>Expiry Date</th>
-                <th>Status</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {customers.map((c, i) => (
-                <tr key={c._id} className={statusClass[c.status]}>
-                  <td>{i + 1}</td>
-                  <td>{c.name}</td>
-                  <td>{c.mobile}</td>
-                  <td>{new Date(c.rechargeDate).toLocaleDateString()}</td>
-                  <td>{c.validityDays} days</td>
-                  <td>{new Date(c.expiryDate).toLocaleDateString()}</td>
-                  <td>
-                    <span className={`badge badge-${c.status.replace(" ", "-").toLowerCase()}`}>
-                      {c.status}
-                    </span>
-                  </td>
-                  <td className="actions">
-                    <button
-                      className="btn btn-sm btn-edit"
-                      onClick={() => navigate("/add", { state: { customer: c } })}
-                    >
-                      Edit
-                    </button>
-                    <button
-                      className="btn btn-sm btn-danger"
-                      onClick={() => handleDelete(c._id)}
-                    >
-                      Delete
-                    </button>
-                    {(c.status === "Expired" || c.status === "Expiring Soon") && (
-                      <button
-                        className="btn btn-sm btn-recharge"
-                        onClick={() => handleRechargeAgain(c)}
-                      >
-                        🔄 Recharge
-                      </button>
-                    )}
-                  </td>
+        <>
+          {/* Desktop Table */}
+          <div className="table-wrapper desktop-table">
+            <table className="table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Name</th>
+                  <th>Mobile</th>
+                  <th>Recharge Date</th>
+                  <th>Validity</th>
+                  <th>Expiry Date</th>
+                  <th>Status</th>
+                  <th>Actions</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {customers.map((c, i) => (
+                  <tr key={c._id} className={statusClass[c.status]}>
+                    <td>{i + 1}</td>
+                    <td>{c.name}</td>
+                    <td>{c.mobile}</td>
+                    <td>{new Date(c.rechargeDate).toLocaleDateString()}</td>
+                    <td>{c.validityDays} days</td>
+                    <td>{new Date(c.expiryDate).toLocaleDateString()}</td>
+                    <td>
+                      <span className={`badge badge-${c.status.replace(" ", "-").toLowerCase()}`}>
+                        {c.status}
+                      </span>
+                    </td>
+                    <td className="actions">
+                      <button className="btn btn-sm btn-edit" onClick={() => navigate("/add", { state: { customer: c } })}>Edit</button>
+                      <button className="btn btn-sm btn-danger" onClick={() => handleDelete(c._id)}>Delete</button>
+                      {(c.status === "Expired" || c.status === "Expiring Soon") && (
+                        <button className="btn btn-sm btn-recharge" onClick={() => handleRechargeAgain(c)}>🔄 Recharge</button>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Mobile Cards */}
+          <div className="mobile-cards">
+            {customers.map((c, i) => (
+              <div key={c._id} className={`customer-card card-${statusClass[c.status].replace("row-", "")}`}>
+                <div className="card-header">
+                  <span className="card-index">#{i + 1}</span>
+                  <span className={`badge badge-${c.status.replace(" ", "-").toLowerCase()}`}>{c.status}</span>
+                </div>
+                <div className="card-name">{c.name}</div>
+                <div className="card-row"><span>Mobile</span><span>{c.mobile}</span></div>
+                <div className="card-row"><span>Recharge</span><span>{new Date(c.rechargeDate).toLocaleDateString()}</span></div>
+                <div className="card-row"><span>Validity</span><span>{c.validityDays} days</span></div>
+                <div className="card-row"><span>Expiry</span><span>{new Date(c.expiryDate).toLocaleDateString()}</span></div>
+                <div className="card-actions">
+                  <button className="btn btn-sm btn-edit" onClick={() => navigate("/add", { state: { customer: c } })}>Edit</button>
+                  <button className="btn btn-sm btn-danger" onClick={() => handleDelete(c._id)}>Delete</button>
+                  {(c.status === "Expired" || c.status === "Expiring Soon") && (
+                    <button className="btn btn-sm btn-recharge" onClick={() => handleRechargeAgain(c)}>🔄 Recharge</button>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </>
       )}
     </div>
   );

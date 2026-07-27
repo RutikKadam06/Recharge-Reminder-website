@@ -45,6 +45,7 @@ body::before {
   top: 0;
   z-index: 100;
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  flex-wrap: wrap;
 }
 
 .navbar-brand-block {
@@ -517,7 +518,80 @@ body::before {
 ::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.3); border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: rgba(99, 102, 241, 0.5); }
 
-/* ===== RESPONSIVE ===== */
+/* ===== HAMBURGER ===== */
+.navbar-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+}
+
+.navbar-hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: #e2e8f0;
+  border-radius: 2px;
+  transition: all 0.2s;
+}
+
+/* ===== MOBILE CARDS ===== */
+.mobile-cards { display: none; }
+
+.customer-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 12px;
+  backdrop-filter: blur(12px);
+}
+
+.customer-card.card-green  { border-left: 3px solid #10b981; }
+.customer-card.card-yellow { border-left: 3px solid #f59e0b; }
+.customer-card.card-red    { border-left: 3px solid #ef4444; }
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.card-index { font-size: 0.75rem; color: #64748b; font-weight: 600; }
+
+.card-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin-bottom: 10px;
+}
+
+.card-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  color: #cbd5e1;
+}
+
+.card-row span:first-child { color: #64748b; font-weight: 500; }
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.card-actions .btn { flex: 1; justify-content: center; }
+
+
 
 /* Tablet (768px and below) */
 @media (max-width: 768px) {
@@ -571,123 +645,70 @@ body::before {
 /* Mobile (480px and below) */
 @media (max-width: 480px) {
   .navbar {
-    flex-direction: column;
-    height: auto;
     padding: 12px 16px;
-    gap: 10px;
+    height: auto;
+    gap: 0;
   }
 
+  .navbar-hamburger { display: flex; }
+
   .navbar-links {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: none;
     width: 100%;
+    flex-direction: column;
     gap: 4px;
+    padding: 10px 0 4px;
   }
+
+  .navbar-links.open { display: flex; }
 
   .navbar-links a {
     text-align: center;
-    padding: 8px 6px;
-    font-size: 0.78rem;
+    padding: 10px;
+    font-size: 0.875rem;
+    border-radius: 8px;
   }
 
   .navbar-brand-block {
-    align-items: center;
-    text-align: center;
+    align-items: flex-start;
   }
 
-  .navbar-company {
-    font-size: 1rem;
-  }
+  .navbar-company { font-size: 1rem; }
 
   .stats-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
   }
 
-  .stat-card {
-    padding: 18px 12px;
-  }
-
-  .stat-number {
-    font-size: 1.9rem;
-  }
-
-  .stat-label {
-    font-size: 0.72rem;
-  }
+  .stat-card { padding: 18px 12px; }
+  .stat-number { font-size: 1.9rem; }
+  .stat-label { font-size: 0.72rem; }
 
   .page-title {
     font-size: 1.2rem;
     margin-bottom: 16px;
   }
 
-  .form-card {
-    padding: 18px;
-  }
+  .form-card { padding: 18px; }
 
-  .form-actions {
-    flex-direction: column;
-  }
+  .form-actions { flex-direction: column; }
+  .form-actions .btn { width: 100%; justify-content: center; }
 
-  .form-actions .btn {
-    width: 100%;
-    justify-content: center;
-  }
+  .search-bar { flex-direction: column; }
+  .search-bar .btn { width: 100%; justify-content: center; }
 
-  .search-bar {
-    flex-direction: column;
-  }
+  /* Show cards, hide table on mobile */
+  .desktop-table { display: none; }
+  .mobile-cards  { display: block; }
 
-  .search-bar .btn {
-    width: 100%;
-    justify-content: center;
-  }
+  .btn-sm { padding: 5px 9px; font-size: 0.72rem; }
 
-  /* Make table scroll horizontally on small screens */
-  .table-wrapper {
-    border-radius: 12px;
-  }
+  .legend { gap: 10px; font-size: 0.78rem; flex-wrap: wrap; }
 
-  .table th,
-  .table td {
-    padding: 9px 10px;
-    font-size: 0.78rem;
-    white-space: nowrap;
-  }
+  .notification-banner { font-size: 0.8rem; padding: 10px 12px; }
 
-  .btn-sm {
-    padding: 5px 9px;
-    font-size: 0.72rem;
-  }
-
-  .actions {
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .actions .btn {
-    width: 100%;
-    justify-content: center;
-  }
-
-  .legend {
-    gap: 10px;
-    font-size: 0.78rem;
-    flex-wrap: wrap;
-  }
-
-  .notification-banner {
-    font-size: 0.8rem;
-    padding: 10px 12px;
-  }
-
-  .footer {
-    padding: 20px 16px 16px;
-  }
-
-  .footer-brand {
-    font-size: 0.95rem;
-  }
+  .footer { padding: 20px 16px 16px; }
+  .footer-brand { font-size: 0.95rem; }
 }
 
 /* Very small screens (360px and below) */
