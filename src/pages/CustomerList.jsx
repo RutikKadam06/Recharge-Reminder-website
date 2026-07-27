@@ -16,6 +16,7 @@ const CustomerList = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const navigate = useNavigate();
+  const isAdmin = localStorage.getItem("role") === "admin";
 
   const fetchCustomers = (mobile = "") => {
     setLoading(true);
@@ -66,9 +67,9 @@ const CustomerList = () => {
       <Notification customers={customers} />
       <div className="list-header">
         <h2 className="page-title">All Customers</h2>
-        <button className="btn btn-primary" onClick={() => navigate("/add")}>
-          + Add Customer
-        </button>
+        {isAdmin && (
+          <button className="btn btn-primary" onClick={() => navigate("/add")}>+ Add Customer</button>
+        )}
       </div>
 
       {/* Search Bar */}
@@ -129,11 +130,16 @@ const CustomerList = () => {
                       </span>
                     </td>
                     <td className="actions">
-                      <button className="btn btn-sm btn-edit" onClick={() => navigate("/add", { state: { customer: c } })}>Edit</button>
-                      <button className="btn btn-sm btn-danger" onClick={() => handleDelete(c._id)}>Delete</button>
-                      {(c.status === "Expired" || c.status === "Expiring Soon") && (
-                        <button className="btn btn-sm btn-recharge" onClick={() => handleRechargeAgain(c)}>🔄 Recharge</button>
+                      {isAdmin && (
+                        <>
+                          <button className="btn btn-sm btn-edit" onClick={() => navigate("/add", { state: { customer: c } })}>Edit</button>
+                          <button className="btn btn-sm btn-danger" onClick={() => handleDelete(c._id)}>Delete</button>
+                          {(c.status === "Expired" || c.status === "Expiring Soon") && (
+                            <button className="btn btn-sm btn-recharge" onClick={() => handleRechargeAgain(c)}>🔄 Recharge</button>
+                          )}
+                        </>
                       )}
+                      {!isAdmin && <span style={{color:"#475569",fontSize:"0.78rem"}}>View only</span>}
                     </td>
                   </tr>
                 ))}
@@ -155,10 +161,14 @@ const CustomerList = () => {
                 <div className="card-row"><span>Validity</span><span>{c.validityDays} days</span></div>
                 <div className="card-row"><span>Expiry</span><span>{new Date(c.expiryDate).toLocaleDateString()}</span></div>
                 <div className="card-actions">
-                  <button className="btn btn-sm btn-edit" onClick={() => navigate("/add", { state: { customer: c } })}>Edit</button>
-                  <button className="btn btn-sm btn-danger" onClick={() => handleDelete(c._id)}>Delete</button>
-                  {(c.status === "Expired" || c.status === "Expiring Soon") && (
-                    <button className="btn btn-sm btn-recharge" onClick={() => handleRechargeAgain(c)}>🔄 Recharge</button>
+                  {isAdmin && (
+                    <>
+                      <button className="btn btn-sm btn-edit" onClick={() => navigate("/add", { state: { customer: c } })}>Edit</button>
+                      <button className="btn btn-sm btn-danger" onClick={() => handleDelete(c._id)}>Delete</button>
+                      {(c.status === "Expired" || c.status === "Expiring Soon") && (
+                        <button className="btn btn-sm btn-recharge" onClick={() => handleRechargeAgain(c)}>🔄 Recharge</button>
+                      )}
+                    </>
                   )}
                 </div>
               </div>

@@ -1,8 +1,16 @@
 import { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
+  const isAdmin = localStorage.getItem("role") === "admin";
+
+  const handleLogout = () => {
+    localStorage.removeItem("auth");
+    localStorage.removeItem("role");
+    navigate("/login");
+  };
 
   return (
     <nav className="navbar">
@@ -16,15 +24,13 @@ const Navbar = () => {
       </button>
 
       <div className={`navbar-links${open ? " open" : ""}`}>
-        <NavLink to="/" end className={({ isActive }) => (isActive ? "active" : "")} onClick={() => setOpen(false)}>
-          Dashboard
-        </NavLink>
-        <NavLink to="/customers" className={({ isActive }) => (isActive ? "active" : "")} onClick={() => setOpen(false)}>
-          Customers
-        </NavLink>
-        <NavLink to="/add" className={({ isActive }) => (isActive ? "active" : "")} onClick={() => setOpen(false)}>
-          + Add
-        </NavLink>
+        <NavLink to="/" end className={({ isActive }) => (isActive ? "active" : "")} onClick={() => setOpen(false)}>Dashboard</NavLink>
+        <NavLink to="/customers" className={({ isActive }) => (isActive ? "active" : "")} onClick={() => setOpen(false)}>Customers</NavLink>
+        {isAdmin && (
+          <NavLink to="/add" className={({ isActive }) => (isActive ? "active" : "")} onClick={() => setOpen(false)}>+ Add</NavLink>
+        )}
+        <span className={`role-badge ${isAdmin ? "role-admin" : "role-guest"}`}>{isAdmin ? "Admin" : "Guest"}</span>
+        <button className="btn-logout" onClick={handleLogout}>Logout</button>
       </div>
     </nav>
   );
