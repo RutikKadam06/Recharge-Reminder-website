@@ -120,7 +120,7 @@ const CustomerList = () => {
                   <tr key={c._id} className={statusClass[c.status]}>
                     <td>{i + 1}</td>
                     <td>{c.name}</td>
-                    <td>{c.mobile}</td>
+                    <td>{isAdmin ? c.mobile : "XXXXXXXXXX"}</td>
                     <td>{new Date(c.rechargeDate).toLocaleDateString()}</td>
                     <td>{c.validityDays} days</td>
                     <td>{new Date(c.expiryDate).toLocaleDateString()}</td>
@@ -156,7 +156,7 @@ const CustomerList = () => {
                   <span className={`badge badge-${c.status.replace(" ", "-").toLowerCase()}`}>{c.status}</span>
                 </div>
                 <div className="card-name">{c.name}</div>
-                <div className="card-row"><span>Mobile</span><span>{c.mobile}</span></div>
+                <div className="card-row"><span>Mobile</span><span>{isAdmin ? c.mobile : "XXXXXXXXXX"}</span></div>
                 <div className="card-row"><span>Recharge</span><span>{new Date(c.rechargeDate).toLocaleDateString()}</span></div>
                 <div className="card-row"><span>Validity</span><span>{c.validityDays} days</span></div>
                 <div className="card-row"><span>Expiry</span><span>{new Date(c.expiryDate).toLocaleDateString()}</span></div>

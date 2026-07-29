@@ -6,6 +6,7 @@ const Dashboard = () => {
   const [customers, setCustomers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const isAdmin = localStorage.getItem("role") === "admin";
 
   useEffect(() => {
     getCustomers()
@@ -63,7 +64,7 @@ const Dashboard = () => {
               {expiringSoon.map((c) => (
                 <tr key={c._id} className="row-yellow">
                   <td>{c.name}</td>
-                  <td>{c.mobile}</td>
+                  <td>{isAdmin ? c.mobile : "XXXXXXXXXX"}</td>
                   <td>{new Date(c.expiryDate).toLocaleDateString()}</td>
                 </tr>
               ))}
@@ -90,7 +91,7 @@ const Dashboard = () => {
               {expired.map((c) => (
                 <tr key={c._id} className="row-red">
                   <td>{c.name}</td>
-                  <td>{c.mobile}</td>
+                  <td>{isAdmin ? c.mobile : "XXXXXXXXXX"}</td>
                   <td>{new Date(c.expiryDate).toLocaleDateString()}</td>
                 </tr>
               ))}
